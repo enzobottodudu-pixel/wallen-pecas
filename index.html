@@ -3,35 +3,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="O robô WALL-EN e as 71 peças que o Enzo imprimiu em 3D, em 3D interativo.">
-<title>Peças impressas do Enzo</title>
+<title>WALL-EN: peças impressas em 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* layout: oficina — palco 3D grande à esquerda, gaveta de peças à direita; números da impressora em fonte mono */
 :root{
-  --bg:#eef0ed; --palco:#dfe3df; --card:#fbfcfa; --fg:#1b1f23; --mudo:#5d666f; --linha:#c9cfca; --acento:#2f6fd6; --acento-fg:#ffffff; --fantasma:#9aa3ad;
+  --bg:#eef1f4; --palco:#d9e0e8; --palco-luz:#f6f8fa; --card:#ffffff; --fg:#161b22; --mudo:#5a6573; --linha:#d3dae2; --acento:#2f6fd6; --acento-fg:#ffffff; --fantasma:#9aa3ad; --amarelo:#e0a400;
   --f-titulo:"Space Grotesk",system-ui,sans-serif; --f-texto:"Inter",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#121518; --palco:#283038; --card:#1c2126; --fg:#e7ebee; --mudo:#97a2ad; --linha:#2f363d; --acento:#6f9bff; --acento-fg:#0d1420; --fantasma:#5b6670; color-scheme:dark } }
+  --bg:#0f1317; --palco:#1b2229; --palco-luz:#33404c; --card:#171c22; --fg:#e8edf2; --mudo:#98a4b1; --linha:#2a323b; --acento:#6f9bff; --acento-fg:#0d1420; --fantasma:#5b6670; --amarelo:#f2b705; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#121518; --palco:#283038; --card:#1c2126; --fg:#e7ebee; --mudo:#97a2ad; --linha:#2f363d; --acento:#6f9bff; --acento-fg:#0d1420; --fantasma:#5b6670; color-scheme:dark }
+  --bg:#0f1317; --palco:#1b2229; --palco-luz:#33404c; --card:#171c22; --fg:#e8edf2; --mudo:#98a4b1; --linha:#2a323b; --acento:#6f9bff; --acento-fg:#0d1420; --fantasma:#5b6670; --amarelo:#f2b705; color-scheme:dark }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-texto);font-size:15px;line-height:1.5}
 .pagina{max-width:1240px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
-header{display:flex;flex-direction:column;gap:6px}
-.olho{font-family:var(--f-num);font-size:.78rem;color:var(--mudo);letter-spacing:.02em}
-h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:0;text-wrap:balance}
-.sub{margin:0;color:var(--mudo);max-width:62ch}
-.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.num{background:var(--card);border:1px solid var(--linha);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.num b{font-family:var(--f-num);font-weight:500;font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.1}
+header{display:flex;flex-direction:column;gap:10px;padding-top:10px}
+.olho{font-family:var(--f-num);font-size:.78rem;color:var(--acento);letter-spacing:.08em;text-transform:uppercase}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(2.6rem,8vw,4.6rem);line-height:.95;letter-spacing:-.02em;margin:0}
+h1 .y{color:var(--amarelo)}
+.sub{margin:0;color:var(--mudo);max-width:60ch;font-size:1.02rem}
+.sub b{color:var(--fg);font-weight:600}
+.specs{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.specs li{font-family:var(--f-num);font-size:.74rem;color:var(--mudo);border:1px solid var(--linha);border-radius:999px;padding:3px 10px;background:var(--card)}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.num{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.num b{font-family:var(--f-titulo);font-weight:700;font-size:2.1rem;font-variant-numeric:tabular-nums;line-height:1}
+.num b small{font-size:1rem;font-weight:500;color:var(--mudo);margin-left:3px}
 .num span{font-size:.82rem;color:var(--mudo)}
+.secao{display:flex;flex-direction:column;gap:12px}
+.secao h2{font-family:var(--f-titulo);font-weight:500;font-size:1.25rem;margin:0}
+.secao .ajuda{margin:-6px 0 0;color:var(--mudo);font-size:.88rem}
+.dupla{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.dupla{grid-template-columns:minmax(0,1fr)}}
+.caixa{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;min-width:0}
+#grafico svg{display:block;width:100%;height:auto}
+#grafico .b{fill:var(--acento)} #grafico .b:hover{fill:var(--amarelo)}
+#grafico .eixo{fill:var(--mudo);font-family:var(--f-num);font-size:11px}
+#grafico .grade{stroke:var(--linha);stroke-width:1}
+.cores{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.cores li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.92rem}
+.cores .bolinha{width:18px;height:18px;border-radius:50%;border:1px solid var(--linha)}
+.cores .qtd{font-family:var(--f-num);color:var(--mudo);font-size:.85rem}
+.cores .trilho{grid-column:2/4;height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:-4px}
+.cores .trilho i{display:block;height:100%;border-radius:3px}
+.recordes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.recorde{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.recorde span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo);font-weight:600}
+.recorde b{font-family:var(--f-titulo);font-size:1.7rem;font-weight:700;line-height:1.1}
+.recorde p{margin:0;color:var(--mudo);font-size:.88rem}
+footer a{color:var(--acento)}
 .oficina{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
 @media (max-width:900px){.oficina{grid-template-columns:minmax(0,1fr)}}
 .esq{display:flex;flex-direction:column;gap:12px;min-width:0}
-#palco{position:relative;height:min(64vh,620px);min-height:340px;background:var(--palco);border:1px solid var(--linha);border-radius:12px;overflow:hidden;touch-action:none}
+#palco{position:relative;height:min(66vh,640px);min-height:360px;background:radial-gradient(ellipse 75% 70% at 50% 38%,var(--palco-luz),var(--palco));border:1px solid var(--linha);border-radius:16px;overflow:hidden;touch-action:none}
 #palco canvas{display:block;width:100%;height:100%}
 #carregando,#erro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--mudo);font-family:var(--f-num);font-size:.85rem}
 #dica{position:absolute;left:12px;bottom:10px;font-size:.75rem;color:var(--mudo);pointer-events:none}
@@ -74,15 +101,16 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
 </style>
 <div class="pagina">
   <header>
-    <span class="olho">Elegoo Neptune 4 Plus · bico 0,6 mm · camada 0,24 mm · PETG 240 °C · mesa 70 °C</span>
-    <h1>Peças impressas</h1>
-    <p class="sub">O robô WALL-EN e outras peças que projetei e imprimi em 3D. Gire o modelo com o dedo ou o mouse e toque numa peça da lista para ver onde ela fica.</p>
+    <span class="olho">Robótica e impressão 3D · 2026</span>
+    <h1>WALL<span class="y">-</span>EN</h1>
+    <p class="sub">Um robô com esteiras montado com <b id="t-pecas">71 peças</b> que eu imprimi em 3D, de agosto a novembro de 2026. Gire o modelo com o dedo ou o mouse e toque numa peça da lista para ver onde ela fica.</p>
+    <ul class="specs" aria-label="Impressora e ajustes"><li>Elegoo Neptune 4 Plus</li><li>bico 0,6 mm</li><li>camada 0,24 mm</li><li>PETG 240 °C</li><li>mesa 70 °C</li></ul>
   </header>
   <section class="numeros" aria-label="Resumo do histórico">
-    <div class="num"><b id="n-conc">–</b><span id="n-conc-t">impressões concluídas</span></div>
-    <div class="num"><b id="n-h">–</b><span>horas de impressão</span></div>
-    <div class="num"><b id="n-kg">–</b><span>de filamento</span></div>
     <div class="num"><b id="n-robo">–</b><span>peças no robô montado</span></div>
+    <div class="num"><b id="n-conc">–</b><span id="n-conc-t">impressões concluídas</span></div>
+    <div class="num"><b id="n-h">–</b><span>horas imprimindo</span></div>
+    <div class="num"><b id="n-kg">–</b><span>de filamento</span></div>
   </section>
   <div class="oficina">
     <div class="esq">
@@ -110,11 +138,27 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
       <ul id="lista"></ul>
     </aside>
   </div>
+  <div class="dupla">
+    <section class="secao caixa" aria-labelledby="t-semanas">
+      <h2 id="t-semanas">Horas de impressão por semana</h2>
+      <p class="ajuda">Só as impressões que o histórico marca como concluídas.</p>
+      <div id="grafico"></div>
+    </section>
+    <section class="secao caixa" aria-labelledby="t-cores">
+      <h2 id="t-cores">Cores do filamento</h2>
+      <p class="ajuda">Quantas peças do robô saíram em cada cor.</p>
+      <ul class="cores" id="cores"></ul>
+    </section>
+  </div>
+  <section class="secao" aria-labelledby="t-rec">
+    <h2 id="t-rec">Recordes da impressora</h2>
+    <div class="recordes" id="recordes"></div>
+  </section>
   <details>
     <summary id="hist-tit">Histórico de impressões</summary>
     <div class="tabela"><table><thead><tr><th>Data</th><th>O que foi impresso</th><th>Tempo</th><th>Filamento</th></tr></thead><tbody id="hist"></tbody></table></div>
   </details>
-  <footer>A tela do robô (preta, na frente) não é impressa: aparece só para o modelo ficar igual ao robô de verdade. Dados do histórico da impressora (PRINTS.md) e dos modelos 3D do projeto. Os modelos foram simplificados para abrir rápido no celular. Quando várias peças saem na mesma mesa, o tempo e o filamento mostrados são os da mesa inteira.</footer>
+  <footer>A tela do robô (preta, na frente) não é impressa: aparece só para o modelo ficar igual ao robô de verdade. Dados do histórico da impressora (PRINTS.md) e dos modelos 3D do projeto. Os modelos foram simplificados para abrir rápido no celular. Quando várias peças saem na mesma mesa, o tempo e o filamento mostrados são os da mesa inteira. Peças desenhadas em OpenSCAD junto com o Claude (Anthropic); medidas, escolhas, impressão e montagem do Enzo. <a href="https://github.com/enzobottodudu-pixel/wallen-pecas">Código do site no GitHub</a>.</footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -127,7 +171,7 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
   const palco = $('palco');
   if (!window.THREE || !THREE.OrbitControls) { $('carregando').hidden = true; $('erro').hidden = false; return; }
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias:true}); } catch (e) { $('carregando').hidden = true; $('erro').hidden = false; return; }
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { $('carregando').hidden = true; $('erro').hidden = false; return; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   palco.insertBefore(renderer.domElement, palco.firstChild);
   const cena = new THREE.Scene();
@@ -146,7 +190,8 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
   function monta(){
     const s = D.stats;
     $('n-conc').textContent = s.concluidas; $('n-conc-t').textContent = 'impressões concluídas (de ' + s.tentativas + ' tentativas)';
-    $('n-h').textContent = fmt(s.horas, 0); $('n-kg').textContent = fmt(s.kg, 1) + ' kg'; $('n-robo').textContent = s.pecas_robo;
+    $('n-h').innerHTML = fmt(s.horas, 0) + '<small>h</small>'; $('n-kg').innerHTML = fmt(s.kg, 1) + '<small>kg</small>';
+    $('n-robo').textContent = s.pecas_robo; $('t-pecas').textContent = s.pecas_robo + ' peças';
     const mn = D.min, es = D.esc;
     D.pecas.forEach(p => {
       const q = decod(p.v, Uint16Array), pos = new Float32Array(q.length);
@@ -166,8 +211,65 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
     grade.material.transparent = true; grade.material.opacity = 0.25; grade.position.y = caixaRobo.min.y - 0.5; cena.add(grade);
     pecas.filter(m => !m.userData.p.robo).forEach(m => { m.position.set(centro.x, caixaRobo.min.y, centro.z); });
     listas(); aplica(); enquadra(caixaRobo, [1.1, 0.55, 1.35], false);
-    tabela();
+    tabela(); semanas(); cores(); recordes();
     $('carregando').hidden = true;
+  }
+
+  const paraData = s => { const [d, m, a] = s.split('/').map(Number); return new Date(a, m - 1, d); };
+  const curto = t => { t = t.split(' (')[0].split(': ')[0]; return t.length > 70 ? t.slice(0, 68) + '…' : t; };
+
+  let semanaCheia = null;
+  const nomeDe = txt => {   // troca o nome técnico (body_band_top) pelo nome da lista (Banda de cima do corpo)
+    const p = pecas.map(m => m.userData.p).find(p => p.robo && !p.decor && txt.indexOf(p.id) >= 0);
+    return p ? p.nome.replace(/ \((esq|dir)\.?\)$/, '') : curto(txt);
+  };
+  function semanas(){   // barras: horas concluídas em cada semana (segunda a domingo)
+    const lista = D.impressoes.filter(r => r.h != null);
+    if (!lista.length) return;
+    const ini = paraData(D.stats.primeira); ini.setDate(ini.getDate() - ((ini.getDay() + 6) % 7));
+    const dia = 864e5, n = Math.floor((paraData(D.stats.ultima) - ini) / dia / 7) + 1, h = new Array(n).fill(0);
+    lista.forEach(r => { const i = Math.floor((paraData(r.data) - ini) / dia / 7); if (i >= 0 && i < n) h[i] += r.h; });
+    const mx = Math.max(...h), passo = mx <= 40 ? 10 : 20, top = Math.max(passo, Math.ceil(mx / passo) * passo);
+    semanaCheia = {h: mx, i: h.indexOf(mx), ini: ini};
+    const W = 640, H = 200, ml = 34, mb = 26, mt = 8;
+    const larg = (W - ml) / n, y = v => mt + (H - mt - mb) * (1 - v / top);
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Horas de impressão concluídas por semana">';
+    for (let v = 0; v <= top; v += passo) s += '<line class="grade" x1="' + ml + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="eixo" x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + Math.round(v) + 'h</text>';
+    h.forEach((v, i) => {
+      const x = ml + i * larg + larg * 0.18, w = larg * 0.64, d0 = new Date(ini.getTime() + i * 7 * dia);
+      const rot = String(d0.getDate()).padStart(2, '0') + '/' + String(d0.getMonth() + 1).padStart(2, '0');
+      s += '<rect class="b" rx="3" x="' + x.toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (y(0) - y(v)).toFixed(1) + '"><title>Semana de ' + rot + ': ' + hm(v) + '</title></rect>';
+      if (i % 2 === 0) s += '<text class="eixo" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + rot + '</text>';
+    });
+    $('grafico').innerHTML = s + '</svg>';
+  }
+
+  function cores(){   // peças do robô por cor de filamento
+    const nome = {'PETG preto':'Preto', 'PETG azul':'Azul', 'PETG amarelo':'Amarelo', 'PETG cinza':'Cinza', 'PETG branco':'Branco', 'PETG preto + TPU preto':'Preto + TPU (esteiras)'};
+    const conta = {};
+    pecas.forEach(m => { const p = m.userData.p; if (!p.robo || p.decor) return; const k = nome[p.mat] || (p.mat.indexOf('azul') >= 0 ? 'Azul' : p.mat);
+      conta[k] = conta[k] || {n:0, cor:p.cor}; conta[k].n++; });
+    const tot = Object.values(conta).reduce((a, c) => a + c.n, 0), ul = $('cores');
+    Object.entries(conta).sort((a, b) => b[1].n - a[1].n).forEach(([k, c]) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="bolinha"></span><span></span><span class="qtd"></span><span class="trilho"><i></i></span>';
+      li.querySelector('.bolinha').style.background = c.cor; li.children[1].textContent = k; li.querySelector('.qtd').textContent = c.n + (c.n === 1 ? ' peça' : ' peças');
+      const barra = li.querySelector('.trilho i'); barra.style.width = (100 * c.n / tot).toFixed(1) + '%'; barra.style.background = c.cor; ul.appendChild(li);
+    });
+  }
+
+  function recordes(){
+    const imp = D.impressoes, cx = $('recordes');
+    const add = (rot, val, txt) => { const d = document.createElement('div'); d.className = 'recorde'; d.innerHTML = '<span></span><b></b><p></p>';
+      d.querySelector('span').textContent = rot; d.querySelector('b').textContent = val; d.querySelector('p').textContent = txt; cx.appendChild(d); };
+    const longa = imp.reduce((a, r) => (r.h || 0) > (a.h || 0) ? r : a, imp[0]);
+    const robo = pecas.map(m => m.userData.p).filter(p => p.robo && !p.decor);
+    const teimosa = robo.reduce((a, p) => p.tent > a.tent ? p : a, robo[0]);
+    add('Impressão mais longa', hm(longa.h), nomeDe(longa.peca) + ', em ' + longa.data + ' (' + fmt(longa.g, 0) + ' g de filamento)');
+    if (semanaCheia) { const d0 = new Date(semanaCheia.ini.getTime() + semanaCheia.i * 7 * 864e5);
+      const d1 = new Date(d0.getTime() + 6 * 864e5), dm = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+      add('Semana mais cheia', fmt(semanaCheia.h, 0) + ' horas', 'De ' + dm(d0) + ' a ' + dm(d1) + ': a impressora quase não parou'); }
+    add('Peça com mais tentativas', teimosa.tent + ' tentativas', teimosa.nome.replace(/ \((esq|dir)\.?\)$/, '') + (teimosa.id.indexOf('track') === 0 ? ': os elos foram refeitos até não quebrarem mais' : ''));
   }
 
   function listas(){
@@ -244,7 +346,7 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
     const add = (rot, val, cor) => { const d = document.createElement('div'); d.className = 'dado'; d.innerHTML = '<span></span><b></b>'; d.querySelector('span').textContent = rot;
       const b = d.querySelector('b'); if (cor) { const a = document.createElement('i'); a.className = 'amostra'; a.style.background = cor; b.appendChild(a); } b.appendChild(document.createTextNode(val)); dados.appendChild(d); };
     if (!sel) {
-      const robo = pecas.filter(m => m.userData.p.robo);
+      const robo = pecas.filter(m => m.userData.p.robo && !m.userData.p.decor);
       const vis = grupo ? robo.filter(m => m.userData.p.grupo === grupo) : robo;
       $('f-nome').textContent = grupo ? grupo + (grupo === 'Fora do robô' ? '' : ' do WALL-EN') : 'WALL-EN';
       $('f-oque').textContent = grupo === 'Fora do robô' ? 'Peças que não são do robô. Toque numa delas na lista.' : 'Robô com esteiras. O corpo, a tração e as peças de dentro foram desenhados e impressos em 3D.';
@@ -280,7 +382,7 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
   $('separa').addEventListener('input', () => { aplica(); });
 
   function tamanho(){ const w = palco.clientWidth, h = palco.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
-  function fundo(){ renderer.setClearColor(new THREE.Color(css('--palco') || '#dfe3df')); if (D) aplica(); }
+  function fundo(){ renderer.setClearColor(0x000000, 0); if (D) aplica(); }   // transparente: o degradê vem do CSS do palco
   window.addEventListener('resize', tamanho); if (window.ResizeObserver) new ResizeObserver(tamanho).observe(palco);
   if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fundo);
   new MutationObserver(fundo).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
