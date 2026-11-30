@@ -1,4 +1,4 @@
-# WALL-EN: peças impressas em 3D
+# WALL-EN
 
 Site: **https://enzobottodudu-pixel.github.io/wallen-pecas/**
 
