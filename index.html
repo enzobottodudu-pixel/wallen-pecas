@@ -90,6 +90,11 @@ h1:hover .y{transform:translateY(-4px) rotate(-6deg)}
 #dica{position:absolute;left:12px;bottom:10px;font-size:.75rem;color:var(--mudo);pointer-events:none}
 .barra{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
 .barra>*{pointer-events:auto}
+#b-cheio{margin-left:auto;padding:6px 9px}
+#b-cheio svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#b-cheio .sai{display:none} #palco.cheio #b-cheio .entra{display:none} #palco.cheio #b-cheio .sai{display:block}
+#palco:fullscreen{height:100vh;border-radius:0;border:0}
+#palco.cheio:not(:fullscreen){position:fixed;inset:0;z-index:50;height:auto;border-radius:0;border:0}
 button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--linha);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:7px}
 button:hover{border-color:var(--mudo)}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
@@ -148,6 +153,7 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
           <button id="b-sozinha" aria-pressed="false" hidden>Ver no robô</button>
           <label class="sep" for="separa">Separar <input id="separa" type="range" min="0" max="100" value="0" step="1"></label>
           <button id="b-gira" aria-pressed="false">Girar sozinho</button>
+          <button id="b-cheio" aria-label="Tela cheia" title="Tela cheia"><svg class="entra" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="sai" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
         </div>
         <div id="rotulo" aria-hidden="true"></div>
         <div id="dica">Passe o mouse ou toque numa peça · medidas em mm</div>
@@ -464,6 +470,18 @@ footer{font-size:.8rem;color:var(--mudo);max-width:80ch}
 
   function tamanho(){ const w = palco.clientWidth, h = palco.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   function fundo(){ renderer.setClearColor(0x000000, 0); if (D) aplica(); }   // transparente: o degradê vem do CSS do palco
+  const bCheio = $('b-cheio');
+  function marcaCheio(on){ palco.classList.toggle('cheio', on); bCheio.setAttribute('aria-label', on ? 'Sair da tela cheia' : 'Tela cheia'); bCheio.title = bCheio.getAttribute('aria-label'); document.body.style.overflow = on ? 'hidden' : ''; tamanho(); }
+  bCheio.addEventListener('click', () => {
+    const fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (palco.classList.contains('cheio')) { marcaCheio(false); return; }
+    const pede = palco.requestFullscreen || palco.webkitRequestFullscreen;
+    if (pede) { try { const p = pede.call(palco); if (p && p.catch) p.catch(() => marcaCheio(true)); } catch (e) { marcaCheio(true); } }
+    else marcaCheio(true);
+  });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => marcaCheio(!!(document.fullscreenElement || document.webkitFullscreenElement))));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && palco.classList.contains('cheio') && !document.fullscreenElement) marcaCheio(false); });
   window.addEventListener('resize', tamanho); if (window.ResizeObserver) new ResizeObserver(tamanho).observe(palco);
   if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fundo);
   new MutationObserver(fundo).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
